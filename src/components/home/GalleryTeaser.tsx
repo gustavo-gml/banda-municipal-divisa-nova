@@ -13,6 +13,7 @@
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
 import Button from "@/components/ui/Button";
+import GalleryVideo from "@/components/galeria/GalleryVideo";
 import Image from "next/image";
 import type { GalleryItem } from "@/types/gallery";
 
@@ -40,13 +41,13 @@ export default function GalleryTeaser({ items = [] }: GalleryTeaserProps) {
           >
             {preview.map((item) => (
               <li key={item.id}>
-                <div
-                  className={[
-                    "relative aspect-square overflow-hidden rounded-lg",
-                    "border border-border bg-background",
-                  ].join(" ")}
-                >
-                  {item.type === "photo" ? (
+                {item.type === "photo" ? (
+                  <div
+                    className={[
+                      "relative aspect-square overflow-hidden rounded-lg",
+                      "border border-border bg-background",
+                    ].join(" ")}
+                  >
                     <Image
                       src={item.thumbnailSrc}
                       alt={item.alt}
@@ -54,19 +55,10 @@ export default function GalleryTeaser({ items = [] }: GalleryTeaserProps) {
                       sizes="(min-width: 768px) 25vw, 50vw"
                       className="object-cover"
                     />
-                  ) : (
-                    <a
-                      href={item.src}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex h-full w-full flex-col items-center justify-center gap-1 p-2 text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                      aria-label={`Abrir vídeo: ${item.caption ?? item.alt}`}
-                    >
-                      <span className="text-3xl text-accent" aria-hidden="true">▶</span>
-                      <span className="line-clamp-2 text-xs text-muted">{item.caption}</span>
-                    </a>
-                  )}
-                </div>
+                  </div>
+                ) : (
+                  <GalleryVideo item={item} />
+                )}
               </li>
             ))}
           </ul>

@@ -19,6 +19,7 @@
 "use client";
 
 import Image from "next/image";
+import GalleryVideo from "@/components/galeria/GalleryVideo";
 import type { GalleryItem } from "@/types/gallery";
 
 type GalleryGridProps = {
@@ -28,27 +29,6 @@ type GalleryGridProps = {
   pageSize: number;
   onPageChange?: (page: number) => void;
 };
-
-function getVideoEmbedUrl(url: string): string | null {
-  try {
-    const parsedUrl = new URL(url);
-    if (parsedUrl.hostname === "youtu.be") {
-      const videoId = parsedUrl.pathname.slice(1);
-      return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
-    }
-    if (parsedUrl.hostname.includes("youtube.com")) {
-      const videoId = parsedUrl.searchParams.get("v");
-      return videoId ? `https://www.youtube.com/embed/${videoId}` : null;
-    }
-    if (parsedUrl.hostname.includes("vimeo.com")) {
-      const videoId = parsedUrl.pathname.split("/").filter(Boolean).pop();
-      return videoId ? `https://player.vimeo.com/video/${videoId}` : null;
-    }
-  } catch {
-    return null;
-  }
-  return null;
-}
 
 export default function GalleryGrid({
   items = [],
@@ -79,15 +59,15 @@ export default function GalleryGrid({
       >
         {items.map((item) => (
           <li key={item.id}>
-            <div
-              className={[
-                "group relative aspect-square overflow-hidden rounded-xl",
-                "cursor-pointer border border-border bg-surface",
-                "hover:border-accent transition-colors duration-150",
-              ].join(" ")}
-              aria-label={`Ver ${item.type === "video" ? "vídeo" : "foto"}: ${item.caption}`}
-            >
-              {item.type === "photo" && (
+            {item.type === "photo" ? (
+              <div
+                className={[
+                  "group relative aspect-square overflow-hidden rounded-xl",
+                  "cursor-pointer border border-border bg-surface",
+                  "hover:border-accent transition-colors duration-150",
+                ].join(" ")}
+                aria-label={`Ver foto: ${item.caption}`}
+              >
                 <Image
                   src={item.thumbnailSrc}
                   alt={item.alt}
@@ -95,52 +75,20 @@ export default function GalleryGrid({
                   sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
                   className="object-cover"
                 />
-              )}
-              {item.type === "video" && (
-                getVideoEmbedUrl(item.src) ? (
-                  <iframe
-                    src={getVideoEmbedUrl(item.src) ?? undefined}
-                    title={item.caption ?? "Vídeo da Banda Municipal"}
-                    className="absolute inset-0 h-full w-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                ) : (
-                  <a
-                    href={item.src}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="relative z-10 flex h-full flex-col items-center justify-center gap-2 p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                    aria-label={`Abrir vídeo: ${item.caption ?? item.alt}`}
-                  >
-                    <span className="text-4xl text-accent" aria-hidden="true">▶</span>
-                    <span className="line-clamp-2 text-center text-xs text-muted">
-                      {item.caption}
-                    </span>
-                  </a>
-                )
-              )}
 
-              {/* Badge de vídeo */}
-              {item.type === "video" && (
+                {/* Overlay ao hover */}
                 <div
-                  className="absolute right-2 top-2 rounded bg-primary px-1.5 py-0.5 text-xs font-bold text-primary-foreground"
+                  className="absolute inset-0 flex items-end bg-foreground/0 p-3 transition-colors duration-150 group-hover:bg-foreground/30"
                   aria-hidden="true"
                 >
-                  VÍD
+                  <span className="line-clamp-1 text-xs font-medium text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100">
+                    {item.caption}
+                  </span>
                 </div>
-              )}
-
-              {/* Overlay ao hover */}
-              <div
-                className="absolute inset-0 flex items-end bg-foreground/0 p-3 transition-colors duration-150 group-hover:bg-foreground/30"
-                aria-hidden="true"
-              >
-                <span className="line-clamp-1 text-xs font-medium text-primary-foreground opacity-0 transition-opacity group-hover:opacity-100">
-                  {item.caption}
-                </span>
               </div>
-            </div>
+            ) : (
+              <GalleryVideo item={item} />
+            )}
           </li>
         ))}
       </ul>
