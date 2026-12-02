@@ -21,6 +21,28 @@ npm run dev
 
 Acesse [http://localhost:3000](http://localhost:3000) no navegador.
 
+### Atualização automática do conteúdo Prismic
+
+O site invalida o cache do conteúdo Prismic quando documentos são publicados ou despublicados. Isso atualiza o conteúdo sem iniciar um novo build da Vercel.
+
+1. Copie `.env.example` para `.env.local` e defina `PRISMIC_WEBHOOK_SECRET` com um segredo aleatório. Gere um com:
+
+   ```bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+
+2. Cadastre o mesmo valor na Vercel em **Settings → Environment Variables** como `PRISMIC_WEBHOOK_SECRET`. Ative-o nos ambientes em que o site será atualizado.
+3. No painel do Prismic, acesse **Settings → Webhooks** e crie um webhook para:
+
+   ```text
+   https://seu-dominio.vercel.app/api/revalidate
+   ```
+
+   Configure o mesmo segredo e os eventos `documentsPublished` e `documentsUnpublished`.
+4. Use a opção de teste do webhook e confirme que ele recebe uma resposta de sucesso. Depois publique um conteúdo e confira os logs do webhook e o site.
+
+A rota `/api/revalidate` confere o segredo e o repositório antes de expirar imediatamente o cache marcado `prismic`. Chamadas sem configuração ou com payload inválido são rejeitadas. A invalidação não dispara um redeploy.
+
 ```bash
 # Verificar erros de lint
 npm run lint
