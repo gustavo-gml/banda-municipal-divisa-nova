@@ -8,19 +8,19 @@ import Button from "@/components/ui/Button";
 
 const imagens = [
   {
-    src: "/images/banda.png",
+    src: "/images/banda.jpeg",
     alt: "Integrantes da Banda Municipal José Ângelo Vaz",
   },
   {
-    src: "/images/banda1.png",
+    src: "/images/banda1.jpg",
     alt: "Registro da Banda Municipal José Ângelo Vaz",
   },
   {
-    src: "/images/banda2.png",
+    src: "/images/banda2.jpeg",
     alt: "Apresentação da Banda Municipal José Ângelo Vaz",
   },
   {
-    src: "/images/banda3.png",
+    src: "/images/banda3.jpg",
     alt: "Lugar Banda Municipal José Ângelo Vaz",
   },
 ];
