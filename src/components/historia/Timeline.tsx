@@ -1,14 +1,11 @@
 /**
- * Timeline.js — Componente da página /historia
+ * Timeline.tsx — Componente da página /historia
  *
- * Linha do tempo histórica da banda, organizada por década.
- * Cada item exibe: década, título, descrição e foto opcional.
+ * Linha do tempo da trajetória dos maestros da Banda Municipal José Ângelo Vaz.
+ * Cada item exibe: ordem/período de regência, nome do maestro, descrição e foto opcional.
  *
  * TODO: implementar animação de entrada progressiva (Intersection Observer).
  * TODO: adicionar <Image> real quando as fotos históricas estiverem disponíveis.
- *
- * Props:
- *   - items: array de marcos ({ id, decade, title, description, imageUrl, imageAlt })
  */
 
 import SectionTitle from "@/components/ui/SectionTitle";
@@ -21,71 +18,74 @@ type TimelineProps = {
 
 export default function Timeline({ items = [] }: TimelineProps) {
   return (
-    <Container as="section" aria-label="Linha do tempo histórica">
-      <SectionTitle subtitle="Uma jornada de música e tradição">
+    <Container as="section" aria-label="Linha do tempo dos maestros da banda">
+      <SectionTitle subtitle="Os maestros que construíram nossa música e tradição">
         Nossa Trajetória
       </SectionTitle>
 
-      {/* Lista de marcos */}
-      <ol className="relative space-y-12" aria-label="Marcos históricos por década">
-        {items.map((item, index) => (
-          <li
-            key={item.id}
-            className="relative pl-8 md:pl-0 md:grid md:grid-cols-[8rem_1px_1fr] md:gap-x-8 md:items-start"
-          >
-            {/* ---- Década ---- */}
-            <div className="flex items-center gap-4 md:flex-col md:items-end md:pt-1">
-              <span
-                className="font-heading text-2xl font-bold text-accent"
-                aria-label={`Década de ${item.decade}`}
+      {/* Lista de maestros */}
+      <ol
+        className="relative mt-10 space-y-0"
+        aria-label="Trajetória dos maestros da banda"
+      >
+        {items.map((item, index) => {
+          const isLast = index === items.length - 1;
+
+          return (
+            <li
+              key={item.id}
+              className="relative pl-8 md:pl-0 md:grid md:grid-cols-[13rem_1rem_1fr] md:gap-x-8 md:items-stretch"
+            >
+              {/* ---- Ordem / Período de regência ---- */}
+              <div className="flex items-center gap-4 md:flex-col md:items-end md:pt-0.5 md:text-right">
+                <span className="font-heading text-lg font-bold leading-snug text-accent md:text-xl">
+                  {item.decade}
+                </span>
+              </div>
+
+              {/* ---- Linha vertical e marcador (desktop) ---- */}
+              <div
+                className="hidden md:flex md:flex-col md:items-center"
+                aria-hidden="true"
               >
-                {item.decade}
-              </span>
-            </div>
+                <span className="mt-1.5 h-4 w-4 shrink-0 rounded-full border-2 border-accent bg-background" />
+                {!isLast && <span className="w-px flex-1 bg-border" />}
+              </div>
 
-            {/* ---- Linha vertical (desktop) / Ponto (mobile) ---- */}
-            <div className="hidden md:flex md:flex-col md:items-center">
-              <div className="h-4 w-4 rounded-full border-2 border-accent bg-background" />
-              <div className="flex-1 w-px bg-border" />
-            </div>
-            {/* Ponto mobile */}
-            <div
-              className="absolute left-0 top-1 h-4 w-4 rounded-full border-2 border-accent bg-background md:hidden"
-              aria-hidden="true"
-            />
+              {/* ---- Linha vertical e marcador (mobile) ---- */}
+              <div
+                className="absolute bottom-0 left-0 top-1.5 flex w-4 flex-col items-center md:hidden"
+                aria-hidden="true"
+              >
+                <span className="h-4 w-4 shrink-0 rounded-full border-2 border-accent bg-background" />
+                {!isLast && <span className="w-px flex-1 bg-border" />}
+              </div>
 
-            {/* ---- Conteúdo ---- */}
-            <div className="pb-8">
-              <h3 className="font-heading text-xl font-semibold text-foreground">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-base leading-relaxed text-muted">
-                {item.description}
-              </p>
+              {/* ---- Conteúdo (leitura confortável com max-w-prose) ---- */}
+              <div className={isLast ? "pb-2" : "pb-12"}>
+                <h3 className="font-heading text-xl font-semibold leading-snug text-foreground">
+                  {item.title}
+                </h3>
+                <p className="mt-2 max-w-prose text-base leading-relaxed text-muted">
+                  {item.description}
+                </p>
 
-              {/* Foto histórica (opcional) */}
-              {item.imageUrl && (
-                <div className="mt-4 overflow-hidden rounded-lg border border-border">
-                  {/* TODO: substituir por:
-                    <Image
-                      src={item.imageUrl}
-                      alt={item.imageAlt}
-                      width={600}
-                      height={400}
-                      className="object-cover"
-                    />
-                  */}
-                  <div
-                    className="flex h-48 items-center justify-center bg-surface text-muted text-sm"
-                    aria-label={item.imageAlt ?? undefined}
-                  >
-                    📷 {item.imageAlt}
+                {/* Foto histórica (opcional) */}
+                {item.imageUrl && (
+                  <div className="mt-4 max-w-prose overflow-hidden rounded-lg border border-border">
+                    {/* TODO: substituir por <Image> real quando as fotos históricas estiverem disponíveis */}
+                    <div
+                      className="flex h-48 items-center justify-center bg-surface px-4 text-center text-sm text-muted"
+                      aria-label={item.imageAlt ?? undefined}
+                    >
+                      📷 {item.imageAlt}
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
-          </li>
-        ))}
+                )}
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </Container>
   );

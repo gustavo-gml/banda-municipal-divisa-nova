@@ -17,7 +17,8 @@ import BackToHome from "@/components/layout/BackToHome";
 
 export const metadata: Metadata = {
   title: "História",
-  description: "Conheça a trajetória da Banda Municipal José Ângelo Vaz de Divisa Nova - MG, desde sua fundação em 1945 até os dias de hoje.",
+  description:
+    "Conheça a trajetória e os maestros que marcaram a história da Banda Municipal José Ângelo Vaz de Divisa Nova - MG.",
 };
 
 
