@@ -7,6 +7,7 @@
  * TODO: conteúdo real — substituir o texto estático pelo trecho oficial enviado pelo maestro (ou campo "resumo" do Prismic).
  */
 
+import Image from "next/image";
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
 import Button from "@/components/ui/Button";
@@ -56,16 +57,15 @@ export default function HistoryTeaser({
             </div>
           </div>
 
-          {/* ---- Imagem / Placeholder ---- */}
-          <div
-            className="flex h-56 items-center justify-center rounded-xl border border-border bg-background md:h-72"
-            aria-hidden="true"
-          >
-            {/* TODO: conteúdo real — substituir por <Image> com foto histórica real */}
-            <div className="text-center">
-              <div className="text-5xl text-accent">𝄞</div>
-              <p className="mt-2 text-xs text-muted">Foto histórica da banda</p>
-            </div>
+          {/* ---- Imagem Histórica ---- */}
+          <div className="relative h-56 overflow-hidden rounded-xl border border-border bg-background md:h-72">
+            <Image
+              src="/images/banda-foto-historica.webp"
+              alt="Foto histórica da Banda Municipal José Ângelo Vaz"
+              fill
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
           </div>
         </div>
       </Container>
