@@ -8,7 +8,7 @@
  */
 
 const MAP_EMBED_URL =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29726.65!2d-46.6333!3d-21.0167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94b9b5f6ea7c8e0f%3A0x1!2sDivisa+Nova%2C+MG!5e0!3m2!1spt-BR!2sbr!4v1700000000000";
+  "https://www.google.com/maps/place/R.+Pastor+Luiz+J+Silva,+83+-+Divisa+Nova,+MG,+37142-000/@-21.507484,-46.1914903,19.3z/data=!4m15!1m8!3m7!1s0x94b5ffc793163bf7:0x60057ceb1e24c045!2sDivisa+Nova,+MG,+37134-000!3b1!8m2!3d-21.5120722!4d-46.1938902!16s%2Fg%2F1ywtx378s!3m5!1s0x94b5ffc84122f389:0x29a4f9bcfed4a513!8m2!3d-21.5071593!4d-46.1913952!16s%2Fg%2F11z4d548_1?entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D";
 
 export default function ContactMap() {
   return (

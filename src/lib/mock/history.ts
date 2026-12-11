@@ -9,50 +9,75 @@ import type { HistoryEntry } from "@/types/history";
 
 export const mockHistory: HistoryEntry[] = [
   {
-    id: "hist-1940",
-    decade: "1940",
-    title: "Fundação da Banda Municipal",
+    id: "maestro-01-emilio",
+    decade: "1º Maestro",
+    title: "Seu Emílio",
     description:
-      "A Banda Municipal José Ângelo Vaz foi fundada em 1945 pelo maestro José Ângelo Vaz, com um grupo inicial de 18 músicos voluntários. O objetivo era proporcionar cultura e entretenimento à recém-emancipada cidade de Divisa Nova.",
-    imageUrl: "/images/placeholder-historia-1940.jpg",
-    imageAlt:
-      "Foto em preto e branco da primeira formação da Banda Municipal, com 18 músicos posando em frente à sede original",
-  },
-  {
-    id: "hist-1960",
-    decade: "1960",
-    title: "Expansão e Novos Instrumentos",
-    description:
-      "Na década de 1960, a banda recebeu uma doação de instrumentos de sopro de metal e contou com o apoio da prefeitura para ampliar o quadro de músicos para 35 integrantes. Foram os anos de ouro dos desfiles cívicos.",
-    imageUrl: "/images/placeholder-historia-1960.jpg",
-    imageAlt:
-      "Banda Municipal em desfile cívico pela Avenida Principal em 1968, com trajes formais e instrumentos de metal",
-  },
-  {
-    id: "hist-1980",
-    decade: "1980",
-    title: "Escola de Música e Formação de Jovens",
-    description:
-      "Em 1982, foi criada a escola de música vinculada à banda, abrindo as portas para que jovens da cidade aprendessem instrumentos gratuitamente. Dezenas de músicos profissionais saíram desta iniciativa.",
+      "Primeiro maestro à frente da corporação musical em Divisa Nova – MG, responsável pelos passos iniciais da formação dos músicos locais.",
     imageUrl: null,
     imageAlt: null,
   },
   {
-    id: "hist-2000",
-    decade: "2000",
-    title: "Modernização e Novos Repertórios",
+    id: "maestro-02-miguel-brito",
+    decade: "2º Maestro",
+    title: "Miguel de Brito",
     description:
-      "A virada do milênio trouxe novos repertórios, incluindo música popular brasileira e trilhas de filmes, além dos clássicos marciais e religiosos. A banda se modernizou e ampliou seu público.",
-    imageUrl: "/images/placeholder-historia-2000.jpg",
-    imageAlt:
-      "Músicos da banda em apresentação em teatro coberto durante festival de música em 2004",
+      "Deu continuidade ao trabalho musical iniciado na cidade, conduzindo os ensaios e as primeiras apresentações públicas da banda.",
+    imageUrl: null,
+    imageAlt: null,
   },
   {
-    id: "hist-2020",
-    decade: "2020",
-    title: "Resistência e Renovação",
+    id: "maestro-03-vanderlei-brito",
+    decade: "3º Maestro",
+    title: "Vanderlei Brito",
     description:
-      "Apesar das dificuldades impostas pela pandemia de 2020, a banda manteve sua coesão com ensaios online e apresentações ao ar livre assim que foi possível. A renovação de jovens músicos garante a continuidade da tradição.",
+      "Manteve viva a tradição das apresentações cívicas e religiosas de Divisa Nova durante sua regência.",
+    imageUrl: null,
+    imageAlt: null,
+  },
+  {
+    id: "maestro-04-luiz-gonzaga",
+    decade: "4º Maestro",
+    title: "Luiz Gonzaga de Amaral",
+    description:
+      "Conduziu o grupo em uma fase importante de consolidação do repertório e integração com a comunidade divisanovense.",
+    imageUrl: null,
+    imageAlt: null,
+  },
+  {
+    id: "maestro-05-sebastiao-brito",
+    decade: "5º Maestro",
+    title: "Sebastião Sérgio de Brito",
+    description:
+      "Esteve à frente da regência da banda dando prosseguimento à formação de instrumentistas na cidade.",
+    imageUrl: null,
+    imageAlt: null,
+  },
+  {
+    id: "maestro-06-jose-angelo-vaz",
+    decade: "6º Maestro (Patrono)",
+    title: "José Ângelo Vaz",
+    description:
+      "Maestro cuja dedicação e legado musical deram nome à Banda Municipal de Divisa Nova, tornando-se referência histórica para a cultura local.",
+    imageUrl: null,
+    imageAlt: null,
+  },
+  {
+    id: "maestro-07-julio-miranda",
+    decade: "7º Maestro",
+    title: "Júlio Miranda",
+    description:
+      "Deu sequência ao trabalho dos maestros anteriores, mantendo a banda ativa nos eventos culturais e festivos do município.",
+    imageUrl: null,
+    imageAlt: null,
+  },
+  {
+    id: "maestro-08-thiago-estefani",
+    decade: "Maestro Atual",
+    title: "Thiago Estefani da Silva Bastos",
+
+    description:
+      "Atual regente da Banda Municipal José Ângelo Vaz, conduzindo os ensaios, o repertório e a formação de novos músicos em Divisa Nova.",
     imageUrl: null,
     imageAlt: null,
   },
