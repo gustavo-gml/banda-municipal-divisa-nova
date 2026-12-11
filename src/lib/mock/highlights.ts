@@ -10,32 +10,42 @@ import type { Highlight } from "@/types/highlight";
 export const mockHighlights: Highlight[] = [
   {
     id: "hl-001",
-    title: "Concerto de Aniversário",
-    subtitle: "15 de novembro · Praça Central · 19h",
-    imageUrl: "/images/placeholder-highlight-1.jpg",
+    title: "Tradição que inspira",
+    subtitle: "Mais de uma década levando música e cultura a Divisa Nova",
+    imageUrl: "/images/banda1.jpeg",
     imageAlt:
-      "Músicos da Banda Municipal tocando em um palco iluminado na praça central",
-    ctaLabel: "Ver na Agenda",
-    ctaHref: "/agenda",
+      "Integrantes da Banda Municipal José Ângelo Vaz",
   },
   {
     id: "hl-002",
-    title: "80 Anos de Tradição",
-    subtitle: "Uma história de música e cultura em Divisa Nova",
-    imageUrl: "/images/placeholder-highlight-2.jpg",
+    title: "Apresentações memoráveis",
+    subtitle: "A banda presente nos momentos especiais da cidade",
+    imageUrl: "/images/banda2.jpeg",
     imageAlt:
-      "Foto histórica em preto e branco da Banda Municipal em desfile nas ruas de Divisa Nova",
-    ctaLabel: "Conhecer a História",
-    ctaHref: "/historia",
+      "Apresentação da Banda Municipal José Ângelo Vaz",
   },
   {
     id: "hl-003",
-    title: "Faça Parte da Banda",
-    subtitle: "Inscrições abertas para novos músicos",
-    imageUrl: "/images/placeholder-highlight-3.jpg",
+    title: "Cultura em cada apresentação",
+    subtitle: "Uma história que se conta através da música",
+    imageUrl: "/images/banda3.jpg",
     imageAlt:
-      "Jovem músico tocando clarinete durante ensaio da banda municipal",
-    ctaLabel: "Saiba Como Ingressar",
-    ctaHref: "/faca-parte",
+      "Banda Municipal José Ângelo Vaz em apresentação",
+  },
+  {
+    id: "hl-004",
+    title: "Orgulho de Divisa Nova",
+    subtitle: "Música, tradição e união em forma de arte",
+    imageUrl: "/images/banda4.jpg",
+    imageAlt:
+      "Registro da Banda Municipal José Ângelo Vaz",
+  },
+  {
+    id: "hl-005",
+    title: "Nossa identidade",
+    subtitle: "Preservando a cultura e formando novos músicos",
+    imageUrl: "/images/banda5.jpg",
+    imageAlt:
+      "Integrantes da Banda Municipal José Ângelo Vaz",
   },
 ];

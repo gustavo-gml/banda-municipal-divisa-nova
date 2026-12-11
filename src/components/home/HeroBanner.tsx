@@ -8,7 +8,7 @@ import Button from "@/components/ui/Button";
 
 const imagens = [
   {
-    src: "/images/banda1.jpeg",
+    src: "/images/bandaa1.png",
     alt: "Integrantes da Banda Municipal José Ângelo Vaz",
   },
   {

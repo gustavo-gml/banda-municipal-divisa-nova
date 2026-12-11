@@ -39,7 +39,7 @@ export default function FacaPartePage() {
         {/* Contato com o maestro */}
         <section
           aria-labelledby="contact-title"
-          className="rounded-xl border border-border bg-surface p-6 sm:p-8"
+          className="rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8"
         >
           <h2
             id="contact-title"
