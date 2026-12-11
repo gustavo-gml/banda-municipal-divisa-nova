@@ -1,18 +1,18 @@
 
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 
 const imagens = [
   {
-    src: "/images/banda.jpeg",
+    src: "/images/banda1.jpeg",
     alt: "Integrantes da Banda Municipal José Ângelo Vaz",
   },
   {
-    src: "/images/banda1.jpg",
+    src: "/images/banda4.jpg",
     alt: "Registro da Banda Municipal José Ângelo Vaz",
   },
   {
@@ -43,27 +43,27 @@ function getReducedMotionServerSnapshot() {
 
 export default function HeroBanner() {
   const [atual, setAtual] = useState(0);
-  const [pausado, setPausado] = useState(false);
-  const [interagindo, setInteragindo] = useState(false);
+  const intervaloRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const reduzirMovimento = useSyncExternalStore(
     subscribeToReducedMotion,
     getReducedMotionSnapshot,
     getReducedMotionServerSnapshot,
   );
 
-  // Controle da troca automática.
-  const autoplayAtivo =
-    !pausado && !interagindo && !reduzirMovimento;
-
   useEffect(() => {
-    if (!autoplayAtivo) return;
+    if (reduzirMovimento) return;
 
-    const intervalo = setInterval(() => {
+    intervaloRef.current = setInterval(() => {
       setAtual((valor) => (valor + 1) % imagens.length);
     }, 5000);
 
-    return () => clearInterval(intervalo);
-  }, [autoplayAtivo]);
+    return () => {
+      if (intervaloRef.current !== null) {
+        clearInterval(intervaloRef.current);
+        intervaloRef.current = null;
+      }
+    };
+  }, [reduzirMovimento]);
 
   function anterior() {
     setAtual((valor) => (valor - 1 + imagens.length) % imagens.length);
@@ -77,10 +77,6 @@ export default function HeroBanner() {
     <section
       aria-label="Apresentação da Banda Municipal"
       aria-roledescription="carrossel"
-      onMouseEnter={() => setInteragindo(true)}
-      onMouseLeave={() => setInteragindo(false)}
-      onFocus={() => setInteragindo(true)}
-      onBlur={() => setInteragindo(false)}
       className="hero-institutional relative flex min-h-[600px] items-center overflow-hidden bg-[#101820] md:min-h-[680px] lg:min-h-[720px]"
     >
 
@@ -110,8 +106,26 @@ export default function HeroBanner() {
         className="hero-overlay pointer-events-none absolute inset-0 z-[2] bg-black/20"
       />
 
+      {/* NAVEGAÇÃO LATERAL */}
+      <button
+        type="button"
+        onClick={anterior}
+        aria-label="Fotografia anterior"
+        className="touch-target absolute left-3 top-1/2 z-20 flex -translate-y-1/2 items-center justify-center rounded-full border border-white/35 bg-black/35 text-3xl font-light leading-none text-white/95 backdrop-blur-sm transition-colors duration-200 hover:border-white/60 hover:bg-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0B040] sm:left-5"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        onClick={proxima}
+        aria-label="Próxima fotografia"
+        className="touch-target absolute right-3 top-1/2 z-20 flex -translate-y-1/2 items-center justify-center rounded-full border border-white/35 bg-black/35 text-3xl font-light leading-none text-white/95 backdrop-blur-sm transition-colors duration-200 hover:border-white/60 hover:bg-black/55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0B040] sm:right-5"
+      >
+        ›
+      </button>
+
       {/* CONTEÚDO SOBRE A FOTOGRAFIA */}
-      <div className="relative z-10 w-full max-w-none px-6 sm:px-10 lg:px-16 xl:px-24">
+      <div className="relative z-10 w-full max-w-none px-14 sm:px-16 lg:px-16 xl:px-24">
         <div className="max-w-4xl py-24 text-left sm:py-28 lg:py-32">
 
 
@@ -154,7 +168,8 @@ export default function HeroBanner() {
             <Button
               href="/historia"
               size="lg"
-              variant="secondary"
+              variant="ghost"
+              className="min-h-12 rounded-md border border-white/55 !bg-[#14284B]/30 px-7 py-3 !text-white backdrop-blur-sm transition-colors duration-200 [.hero-institutional_&[href='/agenda']]:rounded-md [.hero-institutional_&[href='/agenda']]:!border-white/55 [.hero-institutional_&[href='/agenda']]:!bg-[#14284B]/30 [.hero-institutional_&[href='/agenda']]:!text-white [.hero-institutional_&[href='/agenda']]:px-7 [.hero-institutional_&[href='/agenda']]:py-3 [.hero-institutional_&[href='/agenda']:hover]:!border-white/80 [.hero-institutional_&[href='/agenda']:hover]:!bg-white/15 [.hero-institutional_&[href='/agenda']:hover]:!text-white hover:border-white/80 hover:!bg-white/15 hover:!text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0B040]"
             >
               Conheça nossa história
             </Button>
@@ -163,6 +178,7 @@ export default function HeroBanner() {
               href="/agenda"
               size="lg"
               variant="ghost"
+              className="min-h-12 rounded-md border border-white/55 !bg-[#14284B]/30 px-7 py-3 !text-white backdrop-blur-sm transition-colors duration-200 [.hero-institutional_&[href='/agenda']]:rounded-md [.hero-institutional_&[href='/agenda']]:!border-white/55 [.hero-institutional_&[href='/agenda']]:!bg-[#14284B]/30 [.hero-institutional_&[href='/agenda']]:!text-white [.hero-institutional_&[href='/agenda']]:px-7 [.hero-institutional_&[href='/agenda']]:py-3 [.hero-institutional_&[href='/agenda']:hover]:!border-white/80 [.hero-institutional_&[href='/agenda']:hover]:!bg-white/15 [.hero-institutional_&[href='/agenda']:hover]:!text-white hover:border-white/80 hover:!bg-white/15 hover:!text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0B040]"
             >
               Próximas apresentações
             </Button>
@@ -176,67 +192,34 @@ export default function HeroBanner() {
         <Container>
           <div className="flex items-center justify-between gap-4">
 
-            {/* IDENTIFICAÇÃO */}
-            <p className="hidden text-xs font-medium uppercase tracking-[0.18em] text-white sm:block">
-              Banda Municipal José Ângelo Vaz
-            </p>
 
-            {/* NAVEGAÇÃO */}
-            <div className="ml-auto flex items-center gap-2">
 
-              <button
-                type="button"
-                onClick={anterior}
-                aria-label="Fotografia anterior"
-                className="touch-target flex items-center justify-center rounded-full border border-white/70 px-3 text-white transition hover:bg-white hover:text-[#14284B]"
-              >
-                ←
-              </button>
-
-              {/* INDICADORES */}
-              <div
-                role="group"
-                aria-label="Selecionar fotografia"
-                className="flex items-center gap-1"
-              >
-                {imagens.map((imagem, indice) => (
-                  <button
-                    key={imagem.src}
-                    type="button"
-                    onClick={() => setAtual(indice)}
-                    aria-label={`Mostrar fotografia ${indice + 1} de ${imagens.length}`}
-                    aria-current={atual === indice ? "true" : undefined}
-                    className="touch-target flex items-center justify-center"
-                  >
-                    <span
-                      className={`block h-2.5 rounded-full transition-all duration-300 ${atual === indice ? "w-7 bg-[#E0B040]" : "w-2.5 bg-white/70"}`}
-                    />
-                  </button>
-                ))}
-              </div>
-
-              {/* PAUSAR / RETOMAR */}
-              <button
-                type="button"
-                onClick={() => setPausado((p) => !p)}
-                aria-label={pausado ? "Retomar carrossel" : "Pausar carrossel"}
-                className="touch-target flex items-center justify-center rounded-full border border-white/70 px-3 text-white transition hover:bg-white hover:text-[#14284B]"
-              >
-                {pausado ? "▶" : "Ⅱ"}
-              </button>
-
-              <button
-                type="button"
-                onClick={proxima}
-                aria-label="Próxima fotografia"
-                className="touch-target flex items-center justify-center rounded-full border border-white/70 px-3 text-white transition hover:bg-white hover:text-[#14284B]"
-              >
-                →
-              </button>
-
-            </div>
           </div>
         </Container>
+      </div>
+
+      {/* INDICADORES CENTRALIZADOS */}
+      <div className="absolute bottom-5 left-1/2 z-20 -translate-x-1/2">
+        <div
+          role="group"
+          aria-label="Selecionar fotografia"
+          className="flex items-center gap-0"
+        >
+          {imagens.map((imagem, indice) => (
+            <button
+              key={imagem.src}
+              type="button"
+              onClick={() => setAtual(indice)}
+              aria-label={`Mostrar fotografia ${indice + 1} de ${imagens.length}`}
+              aria-current={atual === indice ? "true" : undefined}
+              className="touch-target flex items-center justify-center"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-300 ease-out ${atual === indice ? "w-6 bg-[#E0B040]" : "w-1.5 bg-white/65"}`}
+              />
+            </button>
+          ))}
+        </div>
       </div>
 
     </section>
