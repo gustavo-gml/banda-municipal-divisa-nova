@@ -8,7 +8,6 @@
  */
 
 const SOCIAL_LINKS = [
-  { label: "Facebook", icon: "f", href: "#" }, // TODO: URL real
   { label: "Instagram", icon: "ig", href: "#" }, // TODO: URL real
   { label: "YouTube", icon: "▶", href: "#" }, // TODO: URL real
 ];

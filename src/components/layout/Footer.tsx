@@ -19,11 +19,6 @@ type SocialLink = {
 
 const SOCIAL_LINKS: SocialLink[] = [
   {
-    label: "Facebook da Banda Municipal",
-    icon: "f",
-    href: "#", // TODO: conteúdo real — substituir pela URL real do Facebook quando disponível
-  },
-  {
     label: "Instagram da Banda Municipal",
     icon: "ig",
     href: "https://www.instagram.com/bandaefanfarradn/",
