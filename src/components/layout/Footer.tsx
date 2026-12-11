@@ -116,11 +116,7 @@ export default function Footer() {
           </p>
           <p className="mt-1">
             Projeto acadêmico desenvolvido pelo curso de{" "}
-            {/* TODO: adicionar o nome do curso */}
-            <abbr title="Tecnologia em Análise e Desenvolvimento de Sistemas">
-              TADS
-            </abbr>
-            .
+            Sistemas de Informação.
           </p>
         </div>
       </div>
