@@ -73,7 +73,7 @@ export default function Header() {
         {/* ---- Logo + Nome ---- */}
         <Link
           href="/"
-          className="flex items-center gap-3 rounded-md"
+          className="flex min-w-0 flex-1 items-center gap-3 rounded-md pr-2"
           aria-label="Banda Municipal José Ângelo Vaz — página inicial"
         >
           {/* Ícone de clave de sol em SVG inline (decorativo, alt vazio) */}
@@ -100,7 +100,7 @@ export default function Header() {
           aria-controls={menuId}
           onClick={() => setMenuOpen((prev) => !prev)}
           className={[
-            "flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-md md:hidden",
+            "flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1.5 rounded-md md:hidden",
             "border border-border bg-surface text-foreground",
             "hover:bg-background transition-colors duration-150",
           ].join(" ")}

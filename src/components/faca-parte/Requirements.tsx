@@ -42,16 +42,16 @@ const BENEFITS = [
 
 export default function Requirements() {
   return (
-    <section aria-label="Requisitos e benefícios para ingressar" className="py-12">
+    <section aria-label="Requisitos e benefícios para ingressar" className="py-4 lg:py-8">
       {/* ---- Requisitos ---- */}
-      <h2 className="font-heading text-2xl font-bold text-foreground mb-6">
+      <h2 className="mb-5 font-heading text-2xl font-bold text-foreground">
         Requisitos para Participar
       </h2>
-      <ul className="grid gap-4 sm:grid-cols-2" role="list">
+      <ul className="grid gap-4" role="list">
         {REQUIREMENTS.map((req) => (
           <li key={req.id}>
-            <Card as="div" className="flex gap-4 p-4">
-              <span className="text-2xl" aria-hidden="true">{req.icon}</span>
+            <Card as="div" className="flex items-start gap-4 p-5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-2xl" aria-hidden="true">{req.icon}</span>
               <div>
                 <h3 className="font-heading text-base font-semibold text-foreground">
                   {req.title}

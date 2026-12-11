@@ -13,7 +13,7 @@
  * TODO: substituir as divs placeholder por <Image> do next/image com as imagens reais.
  *
  * Props:
- *   - items: array de highlight ({ id, title, subtitle, imageUrl, imageAlt, ctaLabel, ctaHref })
+ *   - items: array de highlight ({ id, title, subtitle, imageUrl, imageAlt })
  */
 
 "use client";
@@ -22,7 +22,6 @@ import Image from "next/image";
 import { useState } from "react";
 import Container from "@/components/ui/Container";
 import SectionTitle from "@/components/ui/SectionTitle";
-import Button from "@/components/ui/Button";
 import type { Highlight } from "@/types/highlight";
 
 type HighlightsProps = {
@@ -89,11 +88,6 @@ export default function Highlights({ items = [] }: HighlightsProps) {
                     {item.title}
                   </h3>
                   <p className="mt-1 text-sm text-muted">{item.subtitle}</p>
-                  <div className="mt-3">
-                    <Button href={item.ctaHref} variant="secondary" size="sm">
-                      {item.ctaLabel}
-                    </Button>
-                  </div>
                 </div>
               </div>
             ))}

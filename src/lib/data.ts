@@ -164,8 +164,6 @@ export async function getHighlights(): Promise<Highlight[]> {
         subtitle: "",
         imageUrl: document.data.image?.url ?? "",
         imageAlt: document.data.image?.alt ?? document.data.title ?? "Imagem do destaque",
-        ctaLabel: document.data.link ? "Saiba mais" : "",
-        ctaHref: asLink(document.data.link) ?? "#",
       }));
 
     if (highlights.length > 0) return highlights;

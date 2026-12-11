@@ -85,7 +85,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             {/* Cabeçalho fixo */}
             <Header />
 
-            {/* Barra de acessibilidade */}
+            {/* Menu flutuante de acessibilidade */}
             <AccessibilityBar />
 
             {/* Conteúdo principal da página */}

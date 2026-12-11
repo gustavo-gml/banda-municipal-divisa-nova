@@ -47,30 +47,35 @@ export default function JoinTeaser() {
     <section
       id="faca-parte"
       aria-label="Participe da Banda Municipal"
-      className="home-section bg-[#14284B] py-16 text-white md:py-20 lg:py-24"
+      className="home-section border-t border-border/70 bg-background py-12 md:py-16"
     >
       <Container>
-        <div className="grid items-center gap-10 md:grid-cols-[0.9fr_1.1fr] md:gap-12 lg:gap-16">
-          <div className="max-w-lg">
+        <div className="relative overflow-hidden rounded-[1.75rem] border border-border bg-surface px-6 py-9 shadow-sm sm:px-8 md:grid md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-10 md:px-10 md:py-12 lg:px-14 lg:py-14">
+          <div
+            aria-hidden="true"
+            className="absolute -left-16 -top-16 h-40 w-40 rounded-full bg-accent/10"
+          />
+
+          <div className="relative max-w-lg">
             <div
               aria-hidden="true"
-              className="mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-accent/40 bg-accent/10 font-heading text-3xl text-accent"
+              className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-accent/30 bg-accent/10 font-heading text-2xl text-accent"
             >
               𝄞
             </div>
 
-            <h2 className="font-heading text-4xl leading-tight font-bold !text-white sm:text-5xl lg:text-6xl">
+            <h2 className="font-heading text-3xl leading-tight font-bold text-foreground sm:text-4xl lg:text-5xl">
               Faça Parte da Nossa Banda!
             </h2>
 
             <div
               aria-hidden="true"
-              className="mt-6 h-1 w-14 rounded-full bg-accent"
+              className="mt-5 h-1 w-12 rounded-full bg-accent"
             />
           </div>
 
-          <div className="rounded-xl border border-white/15 bg-white/5 p-6 text-white shadow-sm sm:p-8 lg:p-10">
-            <p className="text-base leading-7 text-white/85 sm:text-lg sm:leading-8">
+          <div className="relative mt-8 rounded-2xl border border-border/80 bg-surface p-5 shadow-sm sm:p-6 md:mt-0 lg:p-8">
+            <p className="text-base leading-7 text-muted sm:text-lg sm:leading-8">
               A Banda Municipal José Ângelo Vaz está com inscrições abertas para novos
               músicos. Não é necessário experiência prévia — oferecemos formação completa
               e gratuita a moradores de Divisa Nova.
@@ -83,15 +88,15 @@ export default function JoinTeaser() {
               {beneficios.map(({ icon, text }) => (
                 <li
                   key={text}
-                  className="flex min-h-[4.5rem] items-center gap-3 rounded-lg border border-white/15 bg-white/5 px-4 py-3"
+                  className="flex min-h-[4.5rem] items-center gap-3 rounded-xl border border-border bg-background/70 px-4 py-3"
                 >
                   <span
                     aria-hidden="true"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-accent/35 bg-accent/10 text-accent"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent"
                   >
                     {icon}
                   </span>
-                  <span className="text-sm leading-snug font-medium text-white">
+                  <span className="text-sm leading-snug font-medium text-foreground">
                     {text}
                   </span>
                 </li>
@@ -101,9 +106,9 @@ export default function JoinTeaser() {
             <div className="mt-8">
               <Button
                 href="/faca-parte"
-                variant="ghost"
+                variant="primary"
                 size="lg"
-                className="min-h-12 rounded-md !border-[#D4A017] !bg-[#FBF8F1] px-7 py-3 !text-[#14284B] transition-colors duration-200 hover:!border-[#E0B040] hover:!bg-[#E0B040] hover:!text-[#14284B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0B040]"
+                className="min-h-12 rounded-xl px-7 py-3"
               >
                 Saiba Como Ingressar
               </Button>
